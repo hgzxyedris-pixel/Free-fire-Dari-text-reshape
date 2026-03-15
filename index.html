@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Fire Dari Text Reshaper</title>
+
+<style>
+body{
+background:#0f0f0f;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:40px;
+}
+
+textarea{
+width:80%;
+height:120px;
+font-size:20px;
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin-top:15px;
+cursor:pointer;
+border:none;
+background:#00c853;
+color:white;
+}
+
+.copy{
+background:#2196f3;
+}
+
+#output{
+margin-top:25px;
+font-size:26px;
+background:#1c1c1c;
+padding:20px;
+word-wrap:break-word;
+}
+
+.watermark{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+color:rgba(255,255,255,0.05);
+font-weight:bold;
+pointer-events:none;
+}
+
+.credit{
+position:fixed;
+bottom:10px;
+right:15px;
+font-size:14px;
+color:#aaa;
+}
+
+.views{
+margin-top:20px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="watermark">Mr Zadani</div>
+
+<h1>Free Fire Dari Text Reshaper</h1>
+
+<textarea id="input" placeholder="Paste Dari / Persian text"></textarea>
+<br>
+
+<button onclick="convert()">Convert</button>
+<button class="copy" onclick="copyText()">Copy</button>
+
+<div id="output"></div>
+
+<div class="views">
+Page Views: <span id="viewCount">0</span>
+</div>
+
+<div class="credit">
+Created by Mr Zadani
+</div>
+
+<script>
+
+function shapeArabic(text){
+
+const map={
+"ا":"ﺎ","ب":"ﺐ","پ":"ﭗ","ت":"ﺖ","ث":"ﺚ","ج":"ﺞ","چ":"ﭻ",
+"ح":"ﺢ","خ":"ﺦ","د":"ﺪ","ذ":"ﺬ","ر":"ﺮ","ز":"ﺰ","ژ":"ﮋ",
+"س":"ﺲ","ش":"ﺶ","ص":"ﺺ","ض":"ﺾ","ط":"ﻂ","ظ":"ﻆ",
+"ع":"ﻊ","غ":"ﻎ","ف":"ﻒ","ق":"ﻖ","ک":"ﮎ","گ":"ﮓ",
+"ل":"ﻞ","م":"ﻢ","ن":"ﻦ","و":"ﻮ","ه":"ﻪ","ی":"ﻲ"
+}
+
+let result=""
+
+for(let i=text.length-1;i>=0;i--){
+let char=text[i]
+result+=map[char]||char
+}
+
+return result
+}
+
+function convert(){
+
+let input=document.getElementById("input").value
+let shaped=shapeArabic(input)
+
+document.getElementById("output").innerText=shaped
+}
+
+function copyText(){
+
+let text=document.getElementById("output").innerText
+navigator.clipboard.writeText(text)
+alert("Copied!")
+}
+
+let views=localStorage.getItem("views")||0
+views++
+localStorage.setItem("views",views)
+document.getElementById("viewCount").innerText=views
+
+</script>
+
+</body>
+</html>
